@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Script from "next/script";
 import { ELFSIGHT_PLATFORM_SCRIPT } from "@/config/community-widgets";
 
-export default function ElfsightPlatformScript({ enabled }: { enabled: boolean }) {
-  const [ready, setReady] = useState(false);
+function subscribe() {
+  return () => {};
+}
 
-  useEffect(() => {
-    setReady(true);
-  }, []);
+export default function ElfsightPlatformScript({ enabled }: { enabled: boolean }) {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
 
   if (!ready || !enabled) return null;
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type ElfsightWidgetProps = {
   appId: string;
@@ -8,16 +8,16 @@ type ElfsightWidgetProps = {
   description: string;
 };
 
+function subscribe() {
+  return () => {};
+}
+
 export default function ElfsightWidget({
   appId,
   label,
   description,
 }: ElfsightWidgetProps) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   return (
     <div
